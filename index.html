@@ -1,1 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="https://gstatic.com">
+<title>Google Classroom</title>
+<style>
+*{box-sizing:border-box;margin:0;font-family:sans-serif}
+body{background:#090d16;color:#fff;display:flex;justify-content:center;align-items:center;height:100vh}
+.app{width:380px;height:90vh;background:#111827;border-radius:22px;display:flex;flex-direction:column;overflow:hidden}
+.top{padding:11px 14px;background:#0b0f19;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:12px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#10b981;margin-right:6px}
+.msgs{flex:1;padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;scrollbar-width:none}
+.msgs::-webkit-scrollbar{display:none}
+.row{display:flex;gap:8px;align-items:flex-end;max-width:82%}
+.row.me{align-self:flex-end;flex-direction:row-reverse}
+.av{width:28px;height:28px;border-radius:50%;display:flex;justify-content:center;align-items:center;font-size:10px;font-weight:800;flex-shrink:0}
+.m{padding:8px 12px;border-radius:16px;background:#1f2937;font-size:14px;word-wrap:break-word}
+.me .m{background:#2563eb}
+.m img{max-width:100%;border-radius:10px;margin-top:4px;display:block;cursor:zoom-in}
+.sys{align-self:center;color:#9ca3af;font-size:11px}
+.nm{font-size:10px;opacity:.7;margin-bottom:2px}
+.emo{display:flex;justify-content:space-around;padding:6px;background:#0d1320;font-size:18px;cursor:pointer}
+.bar{display:flex;gap:6px;padding:10px;background:#0b0f19}
+input{flex:1;padding:10px;border-radius:12px;border:none;background:#161e2e;color:#fff;min-width:0}
+button{padding:7px 9px;border-radius:10px;border:none;background:#2563eb;color:#fff;font-weight:700;font-size:11px;cursor:pointer}
+.ov{position:fixed;inset:0;background:#090d16;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;padding:28px;max-width:380px;margin:auto;z-index:20}
+.sp{width:32px;height:32px;border:3px solid #1f2937;border-top-color:#3b82f6;border-radius:50%;animation:r .8s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+.pv{width:58px;height:58px;border-radius:50%;display:flex;justify-content:center;align-items:center;font-size:18px;font-weight:800}
+.pk{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.sw{width:23px;height:23px;border-radius:50%;cursor:pointer;border:2px solid transparent}
+.sw.on{border-color:#fff}
+.fc{padding:4px 8px;border-radius:8px;background:#161e2e;font-size:12px;font-weight:700;cursor:pointer;border:1px solid transparent}
+.fc.on{border-color:#3b82f6}
+#zm{position:fixed;inset:0;background:#000d;display:none;justify-content:center;align-items:center;z-index:30;cursor:zoom-out}
+#zm img{max-width:92%;max-height:92%;border-radius:12px}
+</style>
+</head>
+<body>
+<div id=zm onclick="this.style.display='none'"><img id=zi></div>
+<div class=ov id=ld><div class=sp></div><h3>CANES CHATROOM</h3></div>
+<div class=ov id=st style=z-index:10>
+  <h3>CANES CHATROOM</h3>
+  <div class=pv id=pv style=background:#3b82f6>•‿•</div>
+  <div class=pk id=cl></div>
+  <div class=pk id=fc></div>
+  <input id=un style=width:100%;flex:none placeholder="Display name..." maxlength=18 onkeydown="if(event.key=='Enter')save()">
+  <button style=width:100% onclick=save()>Enter Chatroom</button>
+</div>
+<div class=app>
+  <div class=top>
+    <div><span class=dot></span>CANES CHATROOM</div>
+    <div style=display:flex;gap:4px>
+      <button style=background:#1f2937 onclick="location.href='https://google.com'">🕵️</button>
+      <button style=background:#1f2937 onclick="st.style.display='flex'">👤</button>
+      <button id=cb onclick=cp()>Copy</button>
+    </div>
+  </div>
+  <div class=msgs id=ms></div>
+  <div class=emo id=eb></div>
+  <div class=bar>
+    <input type=file id=cf accept="image/*" style=display:none onchange=sndImg(this)>
+    <button style=background:#1f2937 onclick=cf.click()>📷</button>
+    <input id=tx placeholder="Message..." onkeydown="if(event.key=='Enter')snd()">
+    <button onclick=snd()>Send</button>
+  </div>
+</div>
+<script>
+let me=JSON.parse(localStorage.getItem('canes_me')||'{"n":"","c":"#3b82f6","f":"•‿•"}'),r='canes_chatroom_v9k4x2',seen=new Set(),on=0;
+['#3b82f6','#10b981','#ef4444','#f59e0b','#8b5cf6','#ec4899'].forEach((c,i)=>{let s=document.createElement('div');s.className='sw'+(me.c==c||(i==0&&!me.c)?' on':'');s.style.background=c;s.onclick=()=>{document.querySelectorAll('.sw').forEach(z=>z.classList.remove('on'));s.classList.add('on');me.c=c;pv.style.background=c};cl.append(s)});
+['•‿•','^‿^','¬‿¬','•_•','>‿<','°o°'].forEach((x,i)=>{let s=document.createElement('div');s.className='fc'+(me.f==x||(i==0&&!me.f)?' on':'');s.textContent=x;s.onclick=()=>{document.querySelectorAll('.fc').forEach(z=>z.classList.remove('on'));s.classList.add('on');me.f=x;pv.textContent=x};fc.append(s)});
+['😂','🔥','❤️','💀','👍','😭','👀'].forEach(e=>{let s=document.createElement('span');s.textContent=e;s.onclick=()=>{tx.value+=e;tx.focus()};eb.append(s)});
+function sndImg(el){let f=el.files[0];if(f)fetch('https://ntfy.sh,{method:'PUT',body:f,headers:{'Filename':'p.jpg','Title':encodeURIComponent(JSON.stringify(me))}});el.value=''}
+function add(p){if(p.sys){let d=document.createElement('div');d.className='sys';d.textContent=p.t;ms.append(d)}else{let w=document.createElement('div'),tm=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});w.className='row'+(p.n==me.n?' me':'');w.innerHTML='<div class=av style=background:'+(p.c||'#3b82f6')+'>'+(p.f||'•‿•')+'</div><div class=m><div class=nm>'+p.n+' • '+tm+'</div><span></span></div>';if(p.t)w.querySelector('span').textContent=p.t;if(p.i){let g=document.createElement('img');g.src=p.i;g.onclick=()=>{zi.src=p.i;zm.style.display='flex'};w.querySelector('.m').append(g)}ms.append(w)}ms.scrollTop=ms.scrollHeight}
+function save(){let v=un.value.trim();if(!v)return;me.n=v;localStorage.setItem('canes_me',JSON.stringify(me));st.style.display='none';if(!on)conn();else snd(me.n+' updated profile')}
+function conn(){on=1;new EventSource('https://ntfy.sh').onmessage=e=>{let j=JSON.parse(e.data);if(j.event=='message'&&!seen.has(j.id)){seen.add(j.id);if(j.attachment){let m={n:'User'};try{m=JSON.parse(decodeURIComponent(j.title))}catch(x){}m.i=j.attachment.url;add(m)}else add(JSON.parse(j.message))}};snd(me.n+' joined CANES CHATROOM')}
+function snd(sys){let t=sys||tx.value.trim();if(!t)return;if(!sys)tx.value='';fetch('https://ntfy.sh,{method:'POST',body:JSON.stringify(sys?{sys:1,t:t}:{n:me.n,c:me.c,f:me.f,t:t})})}
+function cp(){let a=document.createElement('textarea');a.value=location.href;document.body.append(a);a.select();document.execCommand('copy');a.remove();cb.textContent='Copied!';setTimeout(()=>cb.textContent='Copy',1500)}
+onkeydown=e=>{if(e.key=='Escape')location.href='https://google.com'};
+setTimeout(()=>{ld.style.display='none';if(me.n){un.value=me.n;pv.style.background=me.c;pv.textContent=me.f;st.style.display='none';conn()}},900);
+</script>
+</body>
+</html>
 
